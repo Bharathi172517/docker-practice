@@ -1,11 +1,5 @@
-FROM python:3.12.16-slim
-WORKDIR /usr/src/app
-
-COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-EXPOSE 5000
-
-CMD [ "python", "app.py", "sleep 200"]
+FROM nginx:stable-trixie-perl
+RUN dnf install nginx -y
+RUN rm -rf /usr/share/html/nginx/index.html
+COPY index.html /usr/share/html/nginx/index.html
+CMD ["nginx", "-g", "daemon off;"]
