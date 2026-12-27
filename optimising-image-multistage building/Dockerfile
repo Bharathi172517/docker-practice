@@ -12,5 +12,5 @@ RUN addgroup -S expense && \
 WORKDIR /opt/backend
 USER expense
 COPY --from=builder /opt/backend /opt/backend
-ENV DB_HOST="mysql"
+ENV DB_HOST="db"
 CMD ["node" ,"index.js"]
